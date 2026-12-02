@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b14" />
+  <meta name="description" content="Soham Patel — aspiring software developer, creative problem solver and technology enthusiast." />
+  <title>Soham Patel | Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b14;--panel:#101726;--panel2:#131e30;--text:#f4f7fb;--muted:#a4b0c2;--cyan:#5ee7f5;--blue:#6c8cff;--line:rgba(255,255,255,.1);--glow:rgba(94,231,245,.22)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 15% 15%,rgba(62,95,190,.18),transparent 38%),radial-gradient(ellipse at 85% 55%,rgba(35,197,205,.10),transparent 35%),#080b14}
+    a{color:inherit;text-decoration:none}
+    .noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+    .cursor-glow{position:fixed;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%);pointer-events:none;z-index:-1;transform:translate(-50%,-50%);opacity:.7}
+    .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(8,11,20,.72);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:.3s}
+    header.scrolled{border-color:var(--line);background:rgba(8,11,20,.9)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font:700 22px 'Space Grotesk';letter-spacing:-1px}.brand span{color:var(--cyan)}
+    .nav-links{display:flex;gap:32px;align-items:center}
+    .nav-links a{font-size:13px;color:var(--muted);transition:.25s}.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:12px;font-weight:700;font-size:13px;transition:.25s}
+    .nav-cta{border:1px solid rgba(94,231,245,.4);color:var(--cyan)}
+    .nav-cta:hover{background:var(--cyan);color:#061016;box-shadow:0 0 28px var(--glow)}
+    .menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+    .hero{min-height:100vh;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px;padding-top:110px;padding-bottom:70px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:24px}
+    .eyebrow:before{content:"";width:27px;height:1px;background:var(--cyan)}
+    h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+    h1{font-size:clamp(48px,6.2vw,82px);line-height:1.02;letter-spacing:-4px;margin-bottom:20px}
+    h1 .gradient,.gradient{background:linear-gradient(100deg,#fff 5%,var(--cyan) 48%,#8298ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .role{font-size:clamp(19px,2vw,25px);font-weight:600;margin-bottom:20px;color:#dce6f4}
+    .role .type{color:var(--cyan)}
+    .hero-copy{max-width:570px;color:var(--muted);font-size:16px;line-height:1.9}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+    .btn-primary{background:linear-gradient(110deg,var(--cyan),#83b9ff);color:#061016;box-shadow:0 10px 30px rgba(94,231,245,.15)}
+    .btn-primary:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(94,231,245,.28)}
+    .btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+    .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-4px)}
+    .socials{display:flex;gap:18px;margin-top:30px;color:var(--muted);font-size:13px}
+    .socials a:hover{color:var(--cyan)}
+    .visual{position:relative;display:grid;place-items:center;perspective:1100px;min-height:520px}
+    .orbit{position:absolute;width:440px;height:440px;border:1px solid rgba(94,231,245,.18);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);animation:orbit 16s linear infinite}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(108,140,255,.18);border-radius:50%;inset:28px}
+    .orbit:after{inset:60px;border-color:rgba(94,231,245,.12)}
+    @keyframes orbit{to{transform:rotateX(68deg) rotateZ(342deg)}}
+    .photo-card{position:relative;width:min(330px,75vw);height:430px;border-radius:28px;padding:10px;background:linear-gradient(145deg,rgba(94,231,245,.8),rgba(108,140,255,.12) 45%,rgba(255,255,255,.08));box-shadow:0 35px 90px rgba(0,0,0,.55),0 0 55px rgba(94,231,245,.13);transform-style:preserve-3d;transition:transform .18s ease-out;z-index:2}
+    .photo-inner{height:100%;width:100%;border-radius:21px;overflow:hidden;background:#172338;position:relative}
+    .photo-inner img{width:100%;height:100%;object-fit:cover;object-position:center 37%;display:block;filter:saturate(.88)}
+    .photo-inner:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(5,10,18,.45))}
+    .float-chip{position:absolute;z-index:4;padding:13px 16px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(13,23,39,.78);backdrop-filter:blur(14px);box-shadow:0 15px 35px rgba(0,0,0,.25);font-size:12px;color:#dce6f4;animation:float 5s ease-in-out infinite}
+    .float-chip strong{color:var(--cyan);display:block;font-size:14px;margin-bottom:3px}
+    .chip-one{top:75px;left:-18px}.chip-two{right:-28px;bottom:95px;animation-delay:-2s}
+    @keyframes float{50%{transform:translateY(-13px)}}
+    .scroll-hint{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#6d7b91;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+    .scroll-hint:after{content:"";display:block;width:1px;height:34px;background:linear-gradient(var(--cyan),transparent);margin:10px auto 0}
+    section{padding:110px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+    .section-kicker{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+    .section-title{font-size:clamp(34px,4vw,48px);letter-spacing:-2px}
+    .section-desc{max-width:420px;color:var(--muted);line-height:1.8;font-size:14px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .glass{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 55px rgba(0,0,0,.15)}
+    .about-card{padding:32px}
+    .about-card h3{font-size:22px;margin-bottom:16px}
+    .about-card p{color:var(--muted);line-height:1.9;font-size:14px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .stat{padding:25px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+    .stat b{font:700 30px 'Space Grotesk';color:var(--cyan);display:block;margin-bottom:5px}
+    .stat span{color:var(--muted);font-size:12px}
+    .skills-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+    .skill{padding:23px 15px;text-align:center;transition:.3s;transform-style:preserve-3d}
+    .skill:hover{transform:translateY(-8px) rotateX(5deg) rotateY(-5deg);border-color:rgba(94,231,245,.5);box-shadow:0 18px 35px rgba(0,0,0,.22)}
+    .skill-icon{font-size:27px;margin-bottom:13px}.skill h3{font-size:14px;margin-bottom:7px}.skill p{font-size:11px;color:var(--muted)}
+    .projects{background:linear-gradient(180deg,transparent,rgba(19,30,48,.5),transparent)}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .project{padding:27px;min-height:285px;position:relative;overflow:hidden;transition:.35s;transform-style:preserve-3d}
+    .project:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:var(--glow);filter:blur(45px);right:-80px;top:-80px;opacity:.5}
+    .project:hover{transform:translateY(-9px) rotateX(2deg);border-color:rgba(94,231,245,.45)}
+    .project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;position:relative}
+    .project-no{font:600 12px 'Space Grotesk';color:var(--cyan);letter-spacing:1px}
+    .project-symbol{font-size:25px;color:var(--cyan)}
+    .project h3{font-size:22px;margin-bottom:12px;position:relative}
+    .project p{font-size:13px;line-height:1.8;color:var(--muted);position:relative}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;position:relative}
+    .tags span{font-size:10px;color:#b9c8dc;border:1px solid var(--line);padding:6px 9px;border-radius:30px}
+    .project-link{display:inline-block;margin-top:22px;font-size:12px;color:var(--cyan)}
+    .journey{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .journey-card{padding:28px}
+    .journey-card .label{font-size:11px;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+    .journey-card h3{font-size:20px;margin-bottom:10px}.journey-card p{font-size:13px;color:var(--muted);line-height:1.8}
+    .contact-box{padding:55px;text-align:center;position:relative;overflow:hidden}
+    .contact-box:before{content:"";position:absolute;width:400px;height:250px;left:50%;top:-170px;transform:translateX(-50%);background:var(--glow);filter:blur(65px)}
+    .contact-box h2{font-size:clamp(34px,5vw,54px);margin-bottom:16px;position:relative}
+    .contact-box p{color:var(--muted);max-width:540px;margin:0 auto 28px;line-height:1.8;position:relative}
+    .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:#7f8da2;font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;gap:15px;text-align:center;padding-top:130px}.hero-copy{margin:auto}.hero-actions,.socials{justify-content:center}.visual{min-height:490px}.skills-grid{grid-template-columns:repeat(3,1fr)}.project-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:650px){.wrap{width:min(100% - 32px,1160px)}.nav{height:68px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:22px;background:#0b1220;border-bottom:1px solid var(--line);flex-direction:column;gap:22px}.nav-links.open{display:flex}.nav-cta{display:none}h1{letter-spacing:-2.5px}.visual{min-height:420px}.photo-card{height:370px;width:280px}.orbit{width:330px;height:330px}.chip-one{left:0;top:55px}.chip-two{right:0;bottom:65px}section{padding:78px 0}.section-head{display:block}.section-desc{margin-top:15px}.about-grid,.journey{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.project-grid{grid-template-columns:1fr}.contact-box{padding:38px 20px}.scroll-hint{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="noise"></div><div class="cursor-glow" id="cursorGlow"></div>
+<header id="header"><div class="wrap nav">
+  <a class="brand" href="#home">SOHAM<span>.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a>
+  </nav>
+  <a class="nav-cta" href="#contact">Let's connect ↗</a>
+</div></header>
+
+<main>
+<section class="hero wrap" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Portfolio · 2026</div>
+    <h1>Hi, I'm<br><span class="gradient">Soham Patel.</span></h1>
+    <div class="role">I'm an <span class="type" id="typedRole">Aspiring Developer</span><span class="gradient">|</span></div>
+    <p class="hero-copy">I enjoy turning ideas into meaningful digital experiences. I'm exploring programming, web development, electronics and 3D design — one project at a time.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">Explore my work <span>↗</span></a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/soham-patel-528091433" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="#projects">Featured projects ↗</a>
+    </div>
+  </div>
+  <div class="visual" id="visual">
+    <div class="orbit"></div>
+    <div class="float-chip chip-one"><strong>Curious mind</strong>Always learning</div>
+    <div class="photo-card" id="photoCard"><div class="photo-inner"><img src="assets/soham-photo.webp" alt="Portrait of Soham Patel"></div></div>
+    <div class="float-chip chip-two"><strong>Building ideas</strong>Code · Create · Improve</div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<section id="about"><div class="wrap">
+  <div class="section-head reveal"><div><div class="section-kicker">A little about me</div><h2 class="section-title">Beyond the <span class="gradient">screen.</span></h2></div><p class="section-desc">A student, a curious learner and an aspiring developer interested in how technology can solve everyday problems.</p></div>
+  <div class="about-grid">
+    <article class="glass about-card reveal"><h3>My approach</h3><p>I'm Soham Patel. I like learning by building — experimenting with code, creating web experiences, working with Arduino and exploring 3D modelling. I'm currently strengthening my fundamentals and turning what I learn into practical projects.</p></article>
+    <div class="stats reveal">
+      <div class="stat"><b>05</b><span>Core technical skills</span></div><div class="stat"><b>03</b><span>Featured projects</span></div>
+      <div class="stat"><b>∞</b><span>Ideas to explore</span></div><div class="stat"><b>2026</b><span>Learning journey</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="section-head reveal"><div><div class="section-kicker">What I work with</div><h2 class="section-title">My <span class="gradient">toolkit.</span></h2></div><p class="section-desc">The technologies and tools I'm learning and using to bring ideas to life.</p></div>
+  <div class="skills-grid">
+    <div class="glass skill reveal"><div class="skill-icon">⌘</div><h3>C Programming</h3><p>Programming fundamentals</p></div>
+    <div class="glass skill reveal"><div class="skill-icon">🌐</div><h3>HTML</h3><p>Web structure</p></div>
+    <div class="glass skill reveal"><div class="skill-icon">🎨</div><h3>CSS</h3><p>Styling & layouts</p></div>
+    <div class="glass skill reveal"><div class="skill-icon">⚡</div><h3>JavaScript</h3><p>Web interactivity</p></div>
+    <div class="glass skill reveal"><div class="skill-icon">🔌</div><h3>Arduino</h3><p>Electronics projects</p></div>
+  </div>
+</div></section>
+
+<section class="projects" id="projects"><div class="wrap">
+  <div class="section-head reveal"><div><div class="section-kicker">Selected work</div><h2 class="section-title">Things I've <span class="gradient">built.</span></h2></div><p class="section-desc">A few projects that reflect my interests in software, useful tools and digital design.</p></div>
+  <div class="project-grid">
+    <article class="glass project reveal"><div class="project-top"><span class="project-no">PROJECT / 01</span><span class="project-symbol">✳</span></div><h3>Fresh Vibes</h3><p>A Smart Food Expiry Tracking System concept to track food expiry dates, manage kitchen inventory and help reduce food waste.</p><div class="tags"><span>Web Development</span><span>JavaScript</span><span>Python</span></div></article>
+    <article class="glass project reveal"><div class="project-top"><span class="project-no">PROJECT / 02</span><span class="project-symbol">▤</span></div><h3>E-Library Website</h3><p>A digital library website concept designed to organize learning resources and make educational material easier to explore.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+    <article class="glass project reveal"><div class="project-top"><span class="project-no">PROJECT / 03</span><span class="project-symbol">◈</span></div><h3>SolidWorks 3D Model</h3><p>A 3D modelling project focused on designing objects and exploring product shapes using SolidWorks.</p><div class="tags"><span>SolidWorks</span><span>3D Design</span></div></article>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap">
+  <div class="section-head reveal"><div><div class="section-kicker">What's next</div><h2 class="section-title">Learning in <span class="gradient">progress.</span></h2></div><p class="section-desc">Every project is a chance to learn something new and improve the way I build.</p></div>
+  <div class="journey">
+    <article class="glass journey-card reveal"><div class="label">Currently exploring</div><h3>Development & problem solving</h3><p>Improving my programming basics, creating responsive websites and understanding how different technologies work together.</p></article>
+    <article class="glass journey-card reveal"><div class="label">Future direction</div><h3>Build. Experiment. Grow.</h3><p>Looking forward to developing more practical projects, learning new tools and collaborating with people who enjoy creating useful things.</p></article>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="glass contact-box reveal">
+  <div class="section-kicker">Have an idea?</div><h2>Let's make something <span class="gradient">great.</span></h2>
+  <p>I'm always open to connecting with fellow learners, discussing projects and exploring new ideas.</p>
+  <div class="contact-links"><a class="btn btn-primary" href="https://www.linkedin.com/in/soham-patel-528091433" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><a class="btn btn-ghost" href="#home">Back to top ↑</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> Soham Patel. Crafted with curiosity.</span><span>HTML · CSS · JavaScript</span></div></footer>
+
+<script>
+  const header = document.getElementById('header');
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  const photoCard = document.getElementById('photoCard');
+  const visual = document.getElementById('visual');
+  const glow = document.getElementById('cursorGlow');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 25));
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Reveal sections as they enter the screen.
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.13});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // 3D photo tilt.
+  if (window.matchMedia('(pointer:fine)').matches) {
+    visual.addEventListener('mousemove', e => {
+      const r = visual.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      photoCard.style.transform = `rotateY(${x * 17}deg) rotateX(${-y * 17}deg) translateZ(12px)`;
+    });
+    visual.addEventListener('mouseleave', () => photoCard.style.transform = 'rotateY(0) rotateX(0)');
+    window.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  }
+
+  // Rotating role text.
+  const roles = ['Aspiring Developer', 'Creative Problem Solver', 'Technology Enthusiast'];
+  let roleIndex = 0;
+  const roleEl = document.getElementById('typedRole');
+  setInterval(() => {
+    roleIndex = (roleIndex + 1) % roles.length;
+    roleEl.animate([{opacity:0, transform:'translateY(7px)'},{opacity:1, transform:'translateY(0)'}], {duration:450});
+    roleEl.textContent = roles[roleIndex];
+  }, 2600);
+</script>
+</body>
+</html>
